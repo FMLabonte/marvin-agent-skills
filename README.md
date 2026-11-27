@@ -96,7 +96,7 @@ flowchart TD
 ## 4. What is enforced by the program
 
 Applies to commands sent to Marvin over `ssh`. Source: [`hooks/hpc_guard.py`](hooks/hpc_guard.py);
-its 159 test cases are in [`hooks/test_hpc_guard.py`](hooks/test_hpc_guard.py).
+its 174 test cases are in [`hooks/test_hpc_guard.py`](hooks/test_hpc_guard.py).
 
 | The agent tries to | Result |
 |---|---|
@@ -116,7 +116,8 @@ its 159 test cases are in [`hooks/test_hpc_guard.py`](hooks/test_hpc_guard.py).
 | Submit inside all limits | Allowed |
 
 The same checks apply on every line of a multi-line command, in scripts
-passed to a remote shell by here-document, inside `bash -c` / `bash -lc`, behind wrappers such as
+passed to a remote shell by here-document, to job files copied over with
+`scp`/`rsync` in the same command, inside `bash -c` / `bash -lc`, behind wrappers such as
 `nohup`, `env`, `nice` and `timeout`, and for commands on
 `gpu.marvin.hpc.uni-bonn.de`. If the hook cannot query Slurm, it asks the
 user.
