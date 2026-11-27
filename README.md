@@ -96,7 +96,7 @@ flowchart TD
 ## 4. What is enforced by the program
 
 Applies to commands sent to Marvin over `ssh`. Source: [`hooks/hpc_guard.py`](hooks/hpc_guard.py);
-its 174 test cases are in [`hooks/test_hpc_guard.py`](hooks/test_hpc_guard.py).
+its 270 test cases are in [`hooks/test_hpc_guard.py`](hooks/test_hpc_guard.py).
 
 | The agent tries to | Result |
 |---|---|
@@ -119,8 +119,11 @@ The same checks apply on every line of a multi-line command, in scripts
 passed to a remote shell by here-document, to job files copied over with
 `scp`/`rsync` in the same command, inside `bash -c` / `bash -lc`, behind wrappers such as
 `nohup`, `env`, `nice` and `timeout`, and for commands on
-`gpu.marvin.hpc.uni-bonn.de`. If the hook cannot query Slurm, it asks the
-user.
+`gpu.marvin.hpc.uni-bonn.de`. The hook fails closed: a
+submission passes without a prompt only when the hook has read the whole
+command and every job file in it. Several submits in one command are added
+up, and anything it cannot read or count asks the user, as does a failure to
+query Slurm.
 
 **Scheduler queries the hook itself makes:** per submission one
 `squeue --me -h -r -t PD,R,S,CF,RQ,RS -O Partition,tres-alloc`; for a
