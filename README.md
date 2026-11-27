@@ -128,6 +128,16 @@ user.
 `sacct -X -n -P -S now-7days -E now -s CD -o JobName,Partition`; per `scancel`
 one `squeue --me -j <ids> -o '%i|%k'`. Nothing runs periodically.
 
+### Known gap (TODO): CPU, memory and node requests are not limited
+
+The hook limits GPUs, the number of submissions and queued jobs, and the
+multi-day queues. It does **not** look at `--nodes`, `--ntasks`,
+`--cpus-per-task`, `--mem` or `--exclusive`. Checked on 2026-11-27: a job
+asking for 32 whole `intelsr` nodes (3,072 cores) for 8 hours, and an array of
+20 tasks with 16 nodes each, both passed without a prompt. Sensible behaviour
+for CPU-heavy work is not defined yet; until it is, only the written "request
+the minimum" rule and Marvin's own per-queue limits apply.
+
 **Not enforced, only written rules** (the agent is told to, nothing checks):
 choosing `devel` for short work, A40 before A100, the content of the sanity
 run (checkpoint written and resumed), verifying GPU use, never allocating,
@@ -200,8 +210,11 @@ here.
 8. **Job tagging.** We mark agent-submitted jobs with
    `--comment=claude-agent`. Would another marker be more useful to you, for
    example to spot agent jobs in accounting?
-9. **Anything wrong or outdated** in `skills/marvin/SKILL.md`, and any of the
-   settings in section 5 that seem unreasonable to you.
+9. **CPU limits.** Nothing in our tooling limits node, core or memory
+   requests yet (see the known gap in section 4). What would you consider
+   reasonable ceilings for one user's agent, per queue?
+10. **Anything wrong or outdated** in `skills/marvin/SKILL.md`, and any of the
+    settings in section 5 that seem unreasonable to you.
 
 ## 8. Trying it yourself
 
